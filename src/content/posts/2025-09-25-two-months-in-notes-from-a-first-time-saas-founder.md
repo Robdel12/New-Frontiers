@@ -1,7 +1,7 @@
 ---
 title: "Two Months In: Notes from a First-Time SaaS Founder"
 date: 2025-09-25 10:00 -0500
-excerpt: "Trying to be a real first-time SaaS founder has been interesting over the past two months. Here's what I've learned so far building Vizzly—ship early, use AI as an enabler, embrace cold outreach, and why indie SaaS actually feels possible."
+excerpt: Two months into building Vizzly, I’m learning how to get it in front of people who might actually use it.
 ---
 
 Trying to be a real first-time SaaS founder has been interesting over the past two months or

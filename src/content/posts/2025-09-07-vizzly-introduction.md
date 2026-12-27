@@ -1,9 +1,7 @@
 ---
 title: Vizzly vs. The Visual Testing Status Quo
 date: 2025-09-07 0:01 -0500
-excerpt:
-  "I spent 4 years at Percy learning what's broken about visual testing. Vizzly is my fix: real screenshots from your tests, team-based pricing, and actual designer-developer collaboration built
-  in"
+excerpt: I spent four years building SDKs and answering support tickets at Percy. Here’s what I wanted to do differently with Vizzly.
 ---
 
 ![Vizzly build screenshot list](/assets/images/posts/vizzly-build-screenshots.png)

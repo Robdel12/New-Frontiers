@@ -1,6 +1,7 @@
 ---
 title: Introducing the Ghost Digest Generator Action
 date: 2024-08-11 02:17 -0500
+excerpt: Ghost didn’t have the email roundup I wanted, so I built a GitHub Action to send one.
 ---
 
 If you’re a Ghost blog user like me, you might have noticed a gap: there’s no built-in way to generate

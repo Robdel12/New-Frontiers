@@ -1,7 +1,7 @@
 ---
 title: 'Sneaky Case Sensitivity Bug: How I Lost an Hour Renaming Files'
 date: 2024-07-15 18:11 -0500
-excerpt: 'A costly debugging lesson about case sensitivity differences between macOS and Git that led to deployment failures.'
+excerpt: I renamed App.jsx to app.jsx. It worked on my Mac and broke the build on GitHub.
 ---
 
 Today, I encountered a sneaky bug that cost me an hour of debugging. It all started when I renamed `App.jsx` to `app.jsx` on my macOS machine. macOS, being case-insensitive, handled the change gracefully. However, Git, which is case-sensitive, still recognized the file as `App.jsx`.

@@ -1,8 +1,7 @@
 ---
 title: "The Personal Software Era"
 date: 2026-02-02 12:00 -0500
-excerpt:
-  "We’re entering a personal software era where people are replacing generic SaaS with tools tailored to their exact workflow."
+excerpt: I spent about $5 and 20 minutes building a feature for Tornadic. It got me thinking about all the little apps we can build for ourselves.
 ---
 
 I think we’re in a personal software era. Not just in an "everyone is launching startups" way,

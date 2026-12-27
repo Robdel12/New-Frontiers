@@ -1,0 +1,42 @@
+---
+import { formatDate } from '../data/posts.js'
+import Icon from './Icon.astro'
+let { items, heading: Heading = 'h2', showDate = true } = Astro.props
+---
+
+<div>
+  {
+    items.map(({ title, href, summary, date, event, links }) => (
+      <article class="listing">
+        {((showDate && date) || event) && (
+          <div class="meta">
+            {showDate && date && (
+              <time datetime={date}>{formatDate(date)}</time>
+            )}
+            {event && <span>{event}</span>}
+          </div>
+        )}
+        <Heading>
+          <a href={href}>
+            {title}{' '}
+            {href.startsWith('https:') && <Icon name="external" size={16} />}
+          </a>
+        </Heading>
+        {summary && <p>{summary}</p>}
+        {links && (
+          <div class="links">
+            {Object.entries(links).map(([label, url]) => (
+              <a href={url}>{label}</a>
+            ))}
+          </div>
+        )}
+      </article>
+    ))
+  }
+</div>
+<style>
+  .listing :global(svg) {
+    display: inline;
+    color: var(--blue);
+  }
+</style>

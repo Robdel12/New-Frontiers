@@ -1,7 +1,7 @@
 ---
 title: Branch previews with Google App Engine
 date: 2024-06-29 20:16 -0500
-excerpt: 'We needed a way to deploy arbitrary branches to different environments via GitHub actions. We use Google App Engine to host our app.'
+excerpt: We wanted to preview any branch on Google App Engine. I put together a GitHub Action to do it.
 ---
 
 Lately, I’ve been a fan of blog posts that are short and sweet. So, let’s do that.

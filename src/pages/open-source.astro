@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Entries from '../components/Entries.astro'
+import { career } from '../data/career.js'
+import { newestFirst } from '../data/posts.js'
+let projects = career
+  .filter((item) => item.type === 'open-source')
+  .sort(newestFirst)
+---
+
+<BaseLayout
+  title="Open source projects and contributions"
+  description="My projects and pull requests, from maintaining DropKick.js and working on Ember accessibility to building BigTest and OrbitDock."
+>
+  <div class="page">
+    <h1>Open source</h1>
+    <p class="lead">
+      In 2013 I took over DropKick.js, a jQuery plugin for dropdowns. I learned
+      a lot about keyboard navigation trying to get a custom dropdown to work as
+      well as a plain old select box.
+    </p>
+    <Entries items={projects} />
+    <a href="https://github.com/Robdel12">More on GitHub →</a>
+  </div>
+</BaseLayout>
