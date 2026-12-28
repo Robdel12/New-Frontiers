@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Entries from '../components/Entries.astro'
+import { talks, podcasts, jsConfPost } from '../data/talks.js'
+let jsConf = talks.find((talk) => talk.href === jsConfPost)
+---
+
+<BaseLayout
+  title="JavaScript talks and podcasts"
+  description="My JSConf US talk, slides from Nodevember and Austin meetups, and podcast episodes about accessibility, Ember, React, and testing."
+>
+  <div class="page">
+    <h1>Talks & podcasts</h1>
+    <p class="lead">
+      I dug up as many of my talks as I could find. I found the JSConf video, a
+      bunch of slides, and even the source code for my Nodevember talk. I also
+      co-hosted <a href="#podcasts">The Frontside Podcast</a>.
+    </p>
+    <section class="feature">
+      <a href={jsConfPost}
+        ><img
+          src="/assets/images/jsconf-us-2018.jpg"
+          width="1280"
+          height="720"
+          alt="Watch Robert DeLuca present Testing Big in JavaScript at JSConf US"
+        /></a
+      >
+      <div>
+        <p class="meta">JSConf US · 2018 · 45 min</p>
+        <h2>{jsConf.title}</h2>
+        <p>{jsConf.summary}</p>
+        <div class="links">
+          <a href={jsConfPost}>Watch the talk →</a>
+          <a href={jsConf.links.Slides}>Slides</a>
+          <a href={jsConf.links['My recap']}>My recap</a>
+        </div>
+      </div>
+    </section>
+    <h2>More talks & slides</h2>
+    <Entries items={talks.filter((talk) => talk !== jsConf)} heading="h3" />
+    <h2 id="podcasts">Podcasts</h2>
+    <p>
+      If you’re interested in accessibility, I’d start with <a
+        href="https://frontside.com/podcast/61/"
+        >my conversation with Marcy Sutton</a
+      > and <a href="https://frontside.com/podcast/1655a1ef/"
+        >our episode on single-page apps</a
+      >. In that second one I got into the work I did on Visa Checkout.
+    </p>
+    <Entries items={podcasts} heading="h3" />
+    <a href="/community/">More about the meetups I ran →</a>
+  </div>
+</BaseLayout>
+<style>
+  .feature {
+    margin-block: 34px;
+    border-block: 1px solid var(--line);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .feature img {
+    border-radius: 9px;
+  }
+  .feature h2 {
+    font-size: 1.55rem;
+    margin: 6px 0 10px;
+  }
+  @media (max-width: 700px) {
+    .feature {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+</style>

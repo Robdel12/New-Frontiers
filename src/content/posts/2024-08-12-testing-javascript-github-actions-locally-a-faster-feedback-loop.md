@@ -1,7 +1,7 @@
 ---
 title: 'Testing JavaScript GitHub Actions Locally: A Faster Feedback Loop'
 date: 2024-08-12 00:53 -0500
-excerpt: 'Learn how to test GitHub Actions locally using act, reducing development cycle time from minutes to seconds.'
+excerpt: I got tired of pushing a commit every time I wanted to test my GitHub Action. Here’s how I run the JavaScript locally.
 ---
 
 When developing JavaScript GitHub Actions, the typical workflow involves pushing changes to a

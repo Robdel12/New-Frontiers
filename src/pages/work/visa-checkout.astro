@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Making Visa Checkout accessible"
+  description="I led the work to bring Visa Checkout up to WCAG 2.0 AA on iOS, Android, and the web. Picking a saved card was one of the trickier parts."
+>
+  <article class="page">
+    <h1>Making Visa Checkout accessible</h1>
+    <p class="lead">
+      From April 2017 to March 2018, I was a staff engineer at Visa. I led the
+      work to make Visa Checkout accessible on iOS, Android, and the web.
+    </p>
+    <h2>Do we need a carousel?</h2>
+    <p>
+      We were looking at a carousel for picking a saved credit card. Say you’ve
+      got three cards and you want to use the second one. What does your screen
+      reader tell you as you move from one card to the next?
+    </p>
+    <p>
+      At some point I had to ask, do we even need a carousel? We’re asking
+      someone to pick a card from a list.
+    </p>
+    <h2>What we fixed</h2>
+    <p>
+      I audited all three apps and worked with each team to fix the issues we
+      found. All three met WCAG 2.0 AA. I also wrote the Visa Checkout
+      accessibility statement.
+    </p>
+    <p>
+      A major bank required us to meet that standard. We did, and we kept the
+      contract.
+    </p>
+    <h2>More on accessibility</h2>
+    <p>
+      I talked through the carousel example with Charles Lowell and Wil Wilsman
+      on <a
+        href="https://frontsidethepodcast.simplecast.com/episodes/1655a1ef-6gSametQ"
+        >The Frontside Podcast</a
+      >. We also got into what happens when a single-page app changes screens
+      and a screen reader goes quiet.
+    </p>
+    <div class="links">
+      <a href="/2017/09/03/single-page-apps-routers-are-broken/"
+        >See the VoiceOver demo</a
+      ><a href="/work/">More of my work →</a>
+    </div>
+  </article>
+</BaseLayout>

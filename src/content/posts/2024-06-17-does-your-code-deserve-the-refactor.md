@@ -1,7 +1,7 @@
 ---
 title: Does your code deserve the refactor?
 date: 2024-06-17 02:15 -0500
-excerpt: "We often hear the story of someone building something quickly that becomes popular, only to be embarrassed by the source code's appearance. More often than not, these are small side projects designed to solve a problem..."
+excerpt: I’m fine with shipping some ugly code while I figure out whether the thing I’m building is useful.
 ---
 
 We often hear the story of someone building something quickly that becomes popular, only to be embarrassed by the source code's appearance. More often than not, these are small side projects designed to solve a problem they’re facing. There's something important to be said about this approach: focusing on solving real problems rather than obsessing over code quality.

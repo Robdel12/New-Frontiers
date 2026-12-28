@@ -1,8 +1,7 @@
 ---
 title: 'Hello Tornadic'
 date: 2025-05-27 1:00 -0500
-excerpt: >
-  Tornadic is a new community-driven platform for exploring tornado history, radar loops, and storm data—all in one place. Built for weather nerds, storm chasers, and the tornado-curious alike.
+excerpt: I wanted to pull up a tornado and see what the radar looked like as it moved. That turned into Tornadic.
 ---
 
 Ever since I was a kid, I've been fascinated by tornadoes. I remember watching "Twister" and being totally captivated by it, like so many others who grew up in the '90s. But truthfully, I think I was even more into hurricanes. Growing up in Florida, hurricanes were part of life, and that constant exposure is what really pulled me into meteorology. Tornadoes, though. Those were mysterious, rare, and thrilling in a different way.

@@ -1,9 +1,7 @@
 ---
 title: 'Introducing DraftPatch: A macOS App for Quick AI-Powered Editing'
 date: 2025-03-28 12:00 -0500
-excerpt: >
-  When I first used ChatGPT's "work with" feature, I loved how effortlessly it integrated AI into my dev
-  workflow. But it only worked with ChatGPT, and it seemed unlikely OpenAI would support an app like Emacs.
+excerpt: I liked editing code with ChatGPT on my Mac. I wanted the same thing in Emacs, so I built DraftPatch.
 ---
 
 ![DraftPatch example screenshot](/assets/images/posts/draftpatch-screenshot.png)

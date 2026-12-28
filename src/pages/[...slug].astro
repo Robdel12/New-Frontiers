@@ -1,57 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { getCollection } from 'astro:content'
+import { render } from 'astro:content'
+import { getPosts, formatDate } from '../data/posts.js'
+import { jsConfPost } from '../data/talks.js'
 
 export async function getStaticPaths() {
-  let posts = await getCollection('posts')
-
-  return posts.map((post) => {
-    let date = new Date(post.data.date)
-    let year = date.getFullYear()
-    let month = String(date.getMonth() + 1).padStart(2, '0')
-    let day = String(date.getDate()).padStart(2, '0')
-
-    let cleanSlug = post.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '')
-
-    return {
-      params: {
-        slug: `${year}/${month}/${day}/${cleanSlug}`,
-      },
-      props: {
-        post,
-      },
-    }
-  })
+  let posts = await getPosts()
+  return posts.map((entry) => ({
+    params: { slug: entry.href.slice(1, -1) },
+    props: entry,
+  }))
 }
 
-let { post } = Astro.props
-let { Content } = await post.render()
+let { post, title, date, summary, href } = Astro.props
+let { Content } = await render(post)
+let video =
+  href === jsConfPost
+    ? {
+        '@type': 'VideoObject',
+        name: title,
+        description: summary,
+        thumbnailUrl: new URL('/assets/images/jsconf-us-2018.jpg', Astro.site)
+          .href,
+        uploadDate: '2018-11-12T09:00:01-08:00',
+        duration: 'PT44M49S',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/243TCc5qP-g',
+      }
+    : undefined
 ---
 
 <BaseLayout
-  title={post.data.title}
-  description={post.data.excerpt || post.data.title}
-  type="article"
-  image="/assets/images/robert-deluca-bio-portrait.jpg"
+  title={title}
+  description={summary}
+  published={post.data.date.toISOString()}
+  video={video}
 >
   <article class="post">
-    <header class="post-header">
-      <h1 class="post-title">{post.data.title}</h1>
-      <p class="post-meta">
-        <time datetime={post.data.date.toISOString()}>
-          {
-            post.data.date.toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })
-          }
-        </time>
-      </p>
-    </header>
-
-    <div class="post-content">
-      <Content />
+    <h1>{title}</h1>
+    <p class="post-meta">
+      By <a href="/">Robert DeLuca</a> · <time datetime={date}
+        >{formatDate(date)}</time
+      >
+    </p>
+    <div class="post-content"><Content /></div>
+    <div class="links">
+      {video && <a href="/talks/">More talks & podcasts</a>}
+      <a href="/blog/">All posts →</a>
     </div>
   </article>
 </BaseLayout>

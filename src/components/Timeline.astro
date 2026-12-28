@@ -1,0 +1,262 @@
+---
+import { career, categories } from '../data/career.js'
+import { getPosts, newestFirst, formatDate } from '../data/posts.js'
+import { jsConfPost } from '../data/talks.js'
+import Icon from './Icon.astro'
+
+let posts = await getPosts()
+let items = [
+  ...career,
+  ...posts.filter((post) => post.href !== jsConfPost),
+].sort(newestFirst)
+let byYear = Map.groupBy(items, (item) => item.date.slice(0, 4))
+let years = [...byYear.keys()]
+let filters = [
+  {
+    name: 'type',
+    icon: 'filter',
+    options: [['', 'All types'], ...Object.entries(categories)],
+  },
+  {
+    name: 'year',
+    icon: 'calendar',
+    options: [['', 'All years'], ...years.map((year) => [year, year])],
+  },
+]
+---
+
+<section id="timeline" aria-labelledby="timeline-heading">
+  <div class="tools">
+    <div class="timeline-title">
+      <h2 id="timeline-heading">Timeline</h2>
+      <p role="status">{items.length} entries</p>
+    </div>
+    <div class="fields" hidden>
+      <div class="filter-bar" role="group" aria-label="Timeline filters">
+        {
+          filters.map(({ name, icon, options }) => (
+            <label class="picker">
+              <Icon name={icon} size={18} />
+              <span aria-hidden="true">{options[0][1]}</span>
+              <Icon name="chevron" size={15} />
+              <select name={name} aria-label={`Filter by ${name}`}>
+                {options.map(([value, label]) => (
+                  <option value={value} data-label={label}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))
+        }
+        <button
+          class="toggle-search"
+          aria-label="Search timeline"
+          aria-controls="timeline-search"
+          aria-expanded="false"
+        >
+          <Icon name="search" />
+          <Icon name="close" />
+        </button>
+        <label class="timeline-search">
+          <Icon name="search" size={18} />
+          <input
+            type="search"
+            id="timeline-search"
+            placeholder="Search timeline"
+            aria-label="Search timeline"
+          />
+        </label>
+        <button
+          class="reset"
+          aria-label="Clear filters"
+          title="Clear filters"
+          hidden
+        >
+          <Icon name="reset" size={18} />
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="results">
+    <a href="/talks/" data-more="talks" hidden>Talks & slides →</a>
+    <a href="/talks/#podcasts" data-more="podcasts" hidden>Episode archive →</a>
+    <a href="/work/" data-more="work" hidden>Work highlights →</a>
+    <a href="/community/" data-more="community" hidden>Meetups →</a>
+    <a href="/open-source/" data-more="open-source" hidden>Projects →</a>
+    <a href="/blog/" data-more="writing" hidden>Blog →</a>
+  </div>
+  <div id="empty" hidden>
+    <p>No matches. Try another year or a different search.</p>
+  </div>
+  {
+    years.map((year) => (
+      <section class="year" data-year={year}>
+        <h3>{year}</h3>
+        <ol>
+          {byYear.get(year).map((item) => (
+            <li data-type={item.type}>
+              <a class="entry" href={item.href}>
+                <span class="marker">
+                  <Icon name={item.type} size={18} />
+                </span>
+                <div class="meta">
+                  <span>{categories[item.type]}</span>
+                  {item.event && <span>{item.event}</span>}
+                  <time datetime={item.date}>{formatDate(item.date)}</time>
+                </div>
+                <h4>{item.title}</h4>
+                {item.summary && <p>{item.summary}</p>}
+                <Icon name={item.href.startsWith('/') ? 'arrow' : 'external'} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</section>
+
+<script>
+  let timeline = document.querySelector('#timeline')
+  let search = timeline.querySelector('input')
+  let type = timeline.querySelector<HTMLSelectElement>('[name="type"]')
+  let year = timeline.querySelector<HTMLSelectElement>('[name="year"]')
+  let toggle = timeline.querySelector<HTMLButtonElement>('.toggle-search')
+  let reset = timeline.querySelector<HTMLButtonElement>('.reset')
+  let sections = [...timeline.querySelectorAll<HTMLElement>('.year')]
+  let entries = [...timeline.querySelectorAll('li')].map((row) => ({
+    row,
+    text: [...row.querySelectorAll('.meta span, time, h4, p')]
+      .map((field) => field.textContent)
+      .join(' ')
+      .toLowerCase()
+      .split(/[^a-z0-9]+/),
+    year: row.closest('section').dataset.year,
+  }))
+  let moreLinks = timeline.querySelectorAll<HTMLElement>('[data-more]')
+  let status = timeline.querySelector('[role=status]')
+  let empty = timeline.querySelector<HTMLElement>('#empty')
+
+  function expandSearch(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute(
+      'aria-label',
+      open ? 'Clear and close search' : 'Search timeline'
+    )
+  }
+
+  function countOption(counts: Map<string, number>, value: string) {
+    counts.set(value, (counts.get(value) ?? 0) + 1)
+    counts.set('', (counts.get('') ?? 0) + 1)
+  }
+
+  function updateOptions(
+    select: HTMLSelectElement,
+    counts: Map<string, number>
+  ) {
+    for (let option of select.options) {
+      let count = counts.get(option.value) || 0
+      option.disabled = !!option.value && !option.selected && !count
+      option.textContent = `${option.dataset.label} (${count})`
+    }
+    select.parentElement.querySelector('span').textContent =
+      select.selectedOptions[0].dataset.label
+  }
+
+  function filter() {
+    let words = search.value
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean)
+    let types = new Map<string, number>()
+    let years = new Map<string, number>()
+    let count = 0
+    for (let { row, text, year: entryYear } of entries) {
+      let category = row.dataset.type
+      let matchesText = words.every((word) =>
+        text.some((token) => token.startsWith(word))
+      )
+      let matchesYear = !year.value || entryYear === year.value
+      let matchesType = !type.value || category === type.value
+      let matches = matchesText && matchesYear && matchesType
+      row.hidden = !matches
+      if (matches) count++
+
+      // Each menu previews the results with the other filters still applied.
+      if (matchesText && matchesYear) countOption(types, category)
+      if (matchesText && matchesType) countOption(years, entryYear)
+    }
+    updateOptions(type, types)
+    updateOptions(year, years)
+    for (let section of sections)
+      section.hidden = !section.querySelector('li:not([hidden])')
+    for (let link of moreLinks) link.hidden = link.dataset.more !== type.value
+    empty.hidden = count > 0
+    reset.hidden = !type.value && !year.value && !search.value
+    status.textContent = count === 1 ? '1 entry' : count + ' entries'
+  }
+
+  function restore() {
+    let params = new URL(location.href).searchParams
+    for (let select of [type, year]) {
+      select.value = params.get(select.name) || ''
+      if (select.selectedIndex === -1) select.selectedIndex = 0
+    }
+    search.value = params.get('q') || ''
+    expandSearch(!!search.value)
+    filter()
+  }
+
+  function update(replace = false) {
+    if (timeline.getBoundingClientRect().top < 0) timeline.scrollIntoView()
+    let url = new URL(location.href)
+    for (let [key, value] of Object.entries({
+      type: type.value,
+      year: year.value,
+      q: search.value.trim(),
+    })) {
+      if (value) url.searchParams.set(key, value)
+      else url.searchParams.delete(key)
+    }
+    url.hash = 'timeline'
+    if (replace) history.replaceState(null, '', url)
+    else if (url.href !== location.href) history.pushState(null, '', url)
+    filter()
+  }
+
+  type.addEventListener('change', () => update())
+  year.addEventListener('change', () => update())
+  search.addEventListener('input', () => {
+    expandSearch(true)
+    update(true)
+  })
+  search.addEventListener('keydown', (event) => {
+    if (!toggle.getClientRects().length || event.isComposing) return
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      toggle.click()
+      toggle.focus()
+    }
+    if (event.key === 'Enter') search.blur()
+  })
+  toggle.addEventListener('click', () => {
+    let opening = toggle.getAttribute('aria-expanded') !== 'true'
+    expandSearch(opening)
+    if (opening) {
+      search.focus()
+    } else if (search.value) {
+      search.value = ''
+      update()
+    }
+  })
+  reset.addEventListener('click', () => {
+    type.value = year.value = search.value = ''
+    expandSearch(false)
+    update()
+    type.focus()
+  })
+  window.addEventListener('popstate', restore)
+  restore()
+  timeline.querySelector('.fields').removeAttribute('hidden')
+</script>

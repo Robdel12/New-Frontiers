@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { austin } from '../data/talks.js'
+---
+
+<BaseLayout
+  title="Developer meetups in Orlando and Austin"
+  description="I ran Front End Orlando, Ember Orlando, and Ember Austin. Here are my meetup slides, React Native demos, and some of the work I did with ember-a11y."
+>
+  <div class="page">
+    <h1>Orlando to Austin</h1>
+    <p class="lead">
+      I ran two developer meetups in Orlando. When I moved to Austin, I got
+      right back into it.
+    </p>
+    <h2 id="orlando">Front End Orlando & Ember Orlando</h2>
+    <p>
+      In 2014 I ran <a href="https://www.meetup.com/front-end-orlando/"
+        >Front End Orlando</a
+      > and Ember Orlando. We met the third Wednesday of every month for Ember. I
+      even found <a href="https://github.com/emberjs/website/pull/1629"
+        >my pull request to add Orlando to the Ember site</a
+      >.
+    </p>
+    <p>
+      In January 2015, TJ Krusinski and I got to talking about how to keep
+      everyone in touch between meetups. TJ <a
+        href="https://medium.com/@tjkrusinski/orlando-developers-slack-a-beginning-ec3cc303f61"
+        >wrote about how Orlando Developers Slack got started</a
+      >.
+    </p>
+    <p>
+      My first Ember app pulled in GitHub stats for DropKick and Thumper. I
+      named the repo <a href="https://github.com/Robdel12/FirstEmberProject"
+        >FirstEmberProject</a
+      >. Nailed it.
+    </p>
+    <h2 id="austin">Ember Austin & ReactJS Austin</h2>
+    <p>
+      I started running Ember Austin in 2015. That year I gave a talk about <a
+        href={austin.ember}>dealing with all those deprecation warnings</a
+      > when you upgrade Ember.
+    </p>
+    <p>
+      In 2017 I started building <a href="https://github.com/emberatx/website"
+        >our meetup site</a
+      >. I also built the same photo app twice, once in React and once in React
+      Native. I took both to <a href={austin.react}>ReactJS Austin</a> to show how
+      much code I could share.
+    </p>
+    <p>
+      I gave three talks at Bleeding Edge Web on <a href={austin.voiceOver}
+        >VoiceOver</a
+      >, <a href={austin.bigTest}>BigTest</a>, and <a href={austin.percy}
+        >visual testing with Percy</a
+      >.
+    </p>
+    <h2>Ember accessibility</h2>
+    <p>
+      When you follow a link in an Ember app, how do you know the page changed
+      if you can’t see it? I worked with the <a
+        href="https://github.com/ember-a11y">ember-a11y</a
+      > folks to get screen readers to announce the new page. <a
+        href="https://blog.emberjs.com/ember-accessibility-and-a11y-tools/"
+        >The Ember blog</a
+      > has a walkthrough I helped review.
+    </p>
+    <div class="links">
+      <a href="/talks/">Talks & podcasts</a><a href="/open-source/"
+        >Open source projects</a
+      >
+    </div>
+  </div>
+</BaseLayout>

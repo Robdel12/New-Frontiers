@@ -1,7 +1,7 @@
 ---
 title: 'Bronny James: A Victim of His Father’s Success'
 date: 2024-07-07 13:09 -0500
-excerpt: 'Bronny James’ selection by the Lakers might seem like nepotism, but using the 55th pick, which rarely yields successful players, makes it an okay move. However, his father’s fame brings undue pressure and media scrutiny, impacting Bronny’s early career.'
+excerpt: I think drafting Bronny was nepotism. I also went back and looked at who else went 55th in the NBA draft.
 ---
 
 I do think the selection of Bronny by the Lakers was nepotism.

@@ -1,9 +1,7 @@
 ---
 title: "Embracing RYE: Repeat Yourself Enough"
 date: 2024-06-14
-excerpt: "DRY (Don’t Repeat Yourself) is often seen as a golden rule. However, adhering too strictly
-to DRY can lead to premature abstractions that complicate your codebase. Embracing RYE (Repeat
-Yourself Enough) allows repetition until a clear, beneficial pattern emerges..."
+excerpt: Sometimes I need to write the same thing a few times before I know which parts to pull into a function.
 ---
 
 In the software development world, the principle of DRY (Don't Repeat Yourself) is often heralded as

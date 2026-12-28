@@ -1,9 +1,7 @@
 ---
 title: "Streamlined Screenshot Reviews with GitHub Rich Diffs"
 date: 2024-05-25
-excerpt: "When you're working on UI testing, reviewing screenshots as part of a (PR) can be a
-time-consuming and tedious process By using a test runner like Moonshiner to
-capture the screenshots and GitHub's built-in rich diff feature for code changes..."
+excerpt: I used Moonshiner to take screenshots and GitHub’s image diff to review changes right in a pull request.
 ---
 
 When you're working on user interface testing, reviewing screenshots as part of a pull request (PR)

@@ -1,7 +1,7 @@
 ---
 title: 'GitHub Action for Monitoring RSS Feeds'
 date: 2024-08-09 08:00 -0500
-excerpt: 'A simple GitHub Action that monitors RSS feeds and sends email notifications when new articles are published.'
+excerpt: I wanted an email whenever Apple posted something new for developers, so I wrote a GitHub Action to check a few RSS feeds.
 ---
 
 When I started this project, I wanted a simple, reliable way to receive notifications when new
