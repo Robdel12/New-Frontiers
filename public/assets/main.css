@@ -266,15 +266,18 @@ footer a:last-child {
   box-shadow: 0 3px 12px #17172122;
 }
 .portrait > img {
-  width: 62%;
-  aspect-ratio: 0.9;
+  position: relative;
+  z-index: 1;
+  left: -5%;
+  width: 56%;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: center 20%;
   transform: rotate(-5deg);
 }
 .car {
   position: absolute;
-  width: 63%;
+  width: 57%;
   bottom: 2%;
   right: 1%;
   transform: rotate(6deg);
